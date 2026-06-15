@@ -196,6 +196,16 @@ func ubahData(m *arrMenu, a *int) {
 		fmt.Print("Masukkan ID menu: ")
 		fmt.Scan(&edit)
 
+		fmt.Println("Data saat ini:")
+		fmt.Printf("%-7s | %-20s | %-15s | %-10s | %-15v | %s\n", "ID", "Nama", "Kategori", "Harga", "Ketersediaan", "Komposisi")
+		fmt.Printf("%-7d | %-20s | %-15s | %-10d | %-15v | %s\n",
+					m[i].id,
+					m[i].nama,
+					m[i].kategori,
+					m[i].harga,
+					m[i].ketersediaan,
+					m[i].komposisi)
+
 		if edit == -1 {
 			fmt.Println("Keluar dari ubah data!")
 			return
@@ -205,27 +215,31 @@ func ubahData(m *arrMenu, a *int) {
 				break
 			}
 		}
-		fmt.Println("Pilih yang mau diubah: ")
-		fmt.Println("<NamaMenu> <Kategori> <Harga> <Ketersediaan(true/false)> <Komposisi>")
+		fmt.Println("Pilih yang ingin diubah: ")
+		fmt.Println("1. Nama Menu")
+		fmt.Println("2. Kategori")
+		fmt.Println("3. Harga")
+		fmt.Println("4. Komposisi")
+		fmt.Println("5. Ketersediaan")
 		fmt.Scan(&pilih)
 
-		if pilih == "NamaMenu" || pilih == "namamenu" {
+		if pilih == "NamaMenu" || pilih == "namamenu" || pilih == "1"{
 			fmt.Print("Masukkan Nama Menu Baru: ")
 			fmt.Scan(&m[i].nama)
 			fmt.Println("Nama Menu berhasil diubah!")
-		} else if pilih == "Kategori" || pilih == "kategorimenu" {
+		} else if pilih == "Kategori" || pilih == "kategorimenu" || pilih == "2" {
 			fmt.Print("Masukkan Kategori Baru: ")
 			fmt.Scan(&m[i].kategori)
 			fmt.Println("Kategori berhasil diubah!")
-		} else if pilih == "Harga" || pilih == "harga" {
+		} else if pilih == "Harga" || pilih == "harga" || pilih == "3"{
 			fmt.Print("Masukkan Harga Baru: ")
 			fmt.Scan(&m[i].harga)
 			fmt.Println("Harga berhasil diubah!")
-		} else if pilih == "Komposisi" || pilih == "komposisi" {
+		} else if pilih == "Komposisi" || pilih == "komposisi" || pilih == "4" {
 			fmt.Print("Masukkan Komposisi Baru: ")
 			fmt.Scan(&m[i].komposisi)
 			fmt.Println("Komposisi berhasil diubah!")
-		} else if pilih == "Ketersediaan" || pilih == "ketersediaan" {
+		} else if pilih == "Ketersediaan" || pilih == "ketersediaan" || pilih == "5"{
 			fmt.Print("Masukkan Ketersediaan Baru: ")
 			fmt.Scan(&m[i].ketersediaan)
 			fmt.Println("Ketersediaan berhasil diubah!")
